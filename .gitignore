@@ -1,0 +1,25 @@
+node_modules/
+dist/
+coverage/
+.gradle/
+build/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.pem
+*.key
+credentials.json
+service-account*.json
+uploads/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.omc/
+.gstack/
+
+# 스킬 링크: `npm run setup:skills`가 .agents/skills에서 만든다 (원본은 .agents/skills)
+/.claude/skills/start-task
+/.claude/skills/finish-task

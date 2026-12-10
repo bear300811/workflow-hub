@@ -1,0 +1,346 @@
+.home {
+  /* Height of the sticky top bar, which the hero sits under. */
+  --topbar-height: 65px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --overlap: 32px;
+}
+/* The home blocks run edge to edge: drop the page padding around them, and
+   clip the extra width the scrollbar adds to 100vw. */
+.site:has(.home) {
+  overflow-x: clip;
+}
+.site-main:has(.home) {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.hero,
+.panel {
+  margin-inline: calc(50% - 50vw);
+}
+
+/* ---------- Hero: a full screen of black over a moving node graph ---------- */
+/* As tall as the hero and under it, so it leaves the screen only once the hero
+   is fully scrolled past or covered. */
+.hero-mark {
+  height: calc(100vh - var(--topbar-height));
+  height: calc(100svh - var(--topbar-height));
+  margin-bottom: calc(-100vh + var(--topbar-height));
+  margin-bottom: calc(-100svh + var(--topbar-height));
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: calc(100vh - var(--topbar-height));
+  min-height: calc(100svh - var(--topbar-height));
+  padding: 48px 20px;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+}
+.hero-graph {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.hero-graph-narrow {
+  display: none;
+}
+.hero-grid {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+}
+.hero-block {
+  fill: rgba(255, 255, 255, 0.035);
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.5;
+}
+.hero-link,
+.hero-pulse {
+  fill: none;
+  stroke-width: 2;
+}
+.hero-link {
+  stroke: rgba(255, 255, 255, 0.18);
+}
+.hero-pulse {
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-dasharray: 18 82;
+}
+.hero-port {
+  fill: var(--ink);
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 2;
+}
+.hero-copy {
+  display: grid;
+  justify-items: center;
+}
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2.8rem, 10vw, 7.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+.hero-lead {
+  margin: 0 0 38px;
+  font-size: clamp(1.05rem, 2.2vw, 1.5rem);
+  color: rgba(255, 255, 255, 0.75);
+}
+.hero-actions,
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.hero-actions .btn,
+.cta-actions .btn {
+  padding: 15px 30px;
+  font-size: 1rem;
+}
+
+/* ---------- Panels ---------- */
+.panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  min-height: calc(100vh - var(--topbar-height));
+  min-height: calc(100svh - var(--topbar-height));
+  padding-block: clamp(72px, 10vw, 120px);
+  border-radius: var(--overlap) var(--overlap) 0 0;
+}
+/* Each panel laps over the one above so its round corners show it. */
+.panel + .panel {
+  margin-top: calc(-1 * var(--overlap));
+}
+.panel-light {
+  background: var(--bg);
+}
+.panel-dark {
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
+}
+/* Quieter than in the hero: there is more text over it here. */
+.panel .hero-graph {
+  opacity: 0.7;
+}
+.panel-inner {
+  display: grid;
+  gap: clamp(32px, 5vw, 56px);
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--page-width) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+.section-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+/* Buttons on black are inverted. */
+.hero .btn-primary,
+.hero .btn-primary:hover,
+.panel-dark .btn-primary,
+.panel-dark .btn-primary:hover {
+  background: #fff;
+  color: var(--ink);
+}
+.hero .btn-secondary,
+.panel-dark .btn-secondary {
+  background: var(--ink);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.hero .btn-secondary:hover,
+.panel-dark .btn-secondary:hover {
+  background: var(--ink);
+  border-color: #fff;
+}
+.hero :focus-visible,
+.panel-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Public workflows ---------- */
+.preview-more {
+  justify-self: center;
+}
+
+/* ---------- About the service ---------- */
+.about {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.about li {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+.about h3 {
+  margin: 8px 0 0;
+  font-size: 1.6rem;
+}
+.about p,
+.about-note,
+.cta p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+.about-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+.about-note .icon {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* ---------- Steps ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 80px);
+}
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+.steps li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.step-num {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+  color: var(--accent-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.steps h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.steps p {
+  margin: 0;
+}
+
+/* ---------- Closing call to action ---------- */
+.cta {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-pulse {
+    animation: hero-flow 3.6s linear infinite;
+  }
+  /* Never hide what has keyboard focus. */
+  .is-hidden .rise:not(:focus-within) {
+    opacity: 0;
+  }
+  .is-visible .rise {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 140ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pulse {
+    display: none;
+  }
+}
+@keyframes hero-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(56px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The next panel slides over the hero. Only where the hero surely fits. */
+@media (min-width: 961px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    position: sticky;
+    top: var(--topbar-height);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .split,
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 620px) {
+  .home {
+    /* The menu wraps to three rows here. */
+    --topbar-height: 151px;
+    --overlap: 24px;
+  }
+  .panel .hero-graph {
+    opacity: 0.4;
+  }
+  .hero-graph-wide {
+    display: none;
+  }
+  .hero-graph-narrow {
+    display: block;
+  }
+  /* One narrow drawing, turned so neighbouring blocks differ. */
+  .panel-about .hero-graph-narrow {
+    transform: scaleX(-1);
+  }
+  .panel-cta .hero-graph-narrow {
+    transform: scaleY(-1);
+  }
+  .hero-actions .btn,
+  .cta-actions .btn {
+    flex: 1 1 100%;
+  }
+}

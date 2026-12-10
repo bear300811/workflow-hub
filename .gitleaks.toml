@@ -1,0 +1,369 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+# Exact identifiers reproduced by verify-assessment-runtime.mjs synthetic cases.
+# They are node/analysis/policy/source/package digests, not credential values.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/assessment-runtime-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"dist/api-client\.js": "9437cf41dd1c6150d7f07f0da7da5a7cb8032ed4ee49056d0fa0db57083a4bf9",?\s*$''',
+  '''^\s*"advisoryKey": "1eaff43b29c0b79e6191fd50efa574e867fcfd5ec5e99734eb4a7b8fb5fb379e",?\s*$''',
+  '''^\s*"analysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"analysisKey": "4c795544be801d332df9d79fe37d426f9606d3467ce91f868c66b3afbb076183",?\s*$''',
+  '''^\s*"analysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"analysisKey": "fa12fc67a9a50ba52524898103c9e55cffffbc0903134e00f2cfdefd20e59eab",?\s*$''',
+  '''^\s*"analysisKey": "fc0918dbac8df251e75679a5507ddebfcc1dc5ea3b735e835e79d8f713ca0599",?\s*$''',
+  '''^\s*"analysisKey": "fee863f5126fd8d4ba891dc3d7f6c655ffcca918415e01c4dfe29a8393ebe231",?\s*$''',
+  '''^\s*"childAnalysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"nodeKey": "07ed6ccf6bf6393d18684d1d4f774639d44c7d2d2895fd30491ccc50614ed4ea",?\s*$''',
+  '''^\s*"nodeKey": "18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",?\s*$''',
+  '''^\s*"nodeKey": "1d75a9d31af0696dc310aba9fdd6eb192f54d716c143ee00f6ecac37003c03b8",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"nodeKey": "be176b0015c424b78e9f343f8bc3014a7a701cc2eb9000b6acbc04d67dbecb8f",?\s*$''',
+  '''^\s*"nodeKey": "d6e645b7d2b2da646d44130464143171935ffa47558b4e36c05df175de7197ba",?\s*$''',
+  '''^\s*"packageKey": "b28492657c10839a41bae10184e286eb1b9e98acc82cee3a97981fd4dd5b4a9f",?\s*$''',
+  '''^\s*"parentAnalysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"policyKey": "4baa36e54b68dd6a14914a8555f207441ae12721f6f9a28ac120c83baee28780",?\s*$''',
+  '''^\s*"sourceKey": "bf4e65b0435a4d3945f9e634a883bdf44fbcdfd0f259484975a8fc91e1285e39",?\s*$''',
+]
+
+# Verified SHA-256 of worker/dist/api-client.js in the public scan receipt.
+# Match only this exact evidence line; credential detection stays enabled.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/public-static-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"dist/api-client\.js": "9437cf41dd1c6150d7f07f0da7da5a7cb8032ed4ee49056d0fa0db57083a4bf9",?\s*$''',
+]
+
+# These exact SHA-256 identifiers are reproduced by the synthetic worker cases.
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/fixtures/result\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"inputKey": "bc36fa6bfae2844fe417601edf84796d15c7305c105cf2e99d6c887db45c243b",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"shapeKey": "143c5d9f4e200b6e36ebf16e7573698e68c79b1ab0bf5b9300ffa696f253e1d1",?\s*$''',
+]
+
+[[rules.allowlists]]
+condition = "AND"
+# The current legacy verifier reproduces these same synthetic identity hashes.
+paths = [
+  '''^worker/validation/worker\-results\.json$''',
+  '''^worker/validation/legacy-0\.1\.2-results\.json$''',
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*"inputKey": "bc36fa6bfae2844fe417601edf84796d15c7305c105cf2e99d6c887db45c243b",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"nodeKey": "603472f87138f5963cb7348e515c176267f3e6704f578e352cd43683dc92d653",?\s*$''',
+  '''^\s*"shapeKey": "143c5d9f4e200b6e36ebf16e7573698e68c79b1ab0bf5b9300ffa696f253e1d1",?\s*$''',
+  '''^\s*"shapeKey": "3e7512aeb47783e74cab099e7d180fff1da74a9cf2d920e3c405d7fffd189481",?\s*$''',
+  '''^\s*"shapeKey": "54f2af18e398f0a71b929ca0e21745975a8766aee0f9ff6b0e07a67051cf44a6",?\s*$''',
+  '''^\s*"shapeKey": "62c84498b6df54812fc931fdc97c23ec921dca3a3b1a8558711df3006ca511e2",?\s*$''',
+  '''^\s*"shapeKey": "fa64e59a878ad38732304f8406cb7c0b892b750b2f28399c402f7f8eaf40de36",?\s*$''',
+]
+
+# Exact synthetic identifiers from the validated 0.7.0 runtime and LLM adapter fixture.
+# No credential values or general hash patterns are exempted.
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/llm-synthetic-0\.7\.0-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"analysisKey": "89913f4502bcdbdb784a68dbcf2fdbb4c85450c6dfc7c6502fa33310921cfaf7",?\s*$''',
+]
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/assessment-runtime-0\.7\.0-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"advisoryKey": "1eaff43b29c0b79e6191fd50efa574e867fcfd5ec5e99734eb4a7b8fb5fb379e",?\s*$''',
+  '''^\s*"analysisKey": "0f6bd75d0d4fc498c9740766d1f5a409fff868bce4419156e6d3b14c5e55ced6",?\s*$''',
+  '''^\s*"analysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"analysisKey": "4a385811ee725a25bef9ed8fde5b65382ab2a909972919f00f1276902a537dd4",?\s*$''',
+  '''^\s*"analysisKey": "4c795544be801d332df9d79fe37d426f9606d3467ce91f868c66b3afbb076183",?\s*$''',
+  '''^\s*"analysisKey": "66d6f0976505eb57d75cc6c740424f0e83ac07ff44de58ba27193181f2b0f678",?\s*$''',
+  '''^\s*"analysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"analysisKey": "bca29b2cfefe834d2429991e5422eccd0ff92a59c2dc83819732030ed091bdba",?\s*$''',
+  '''^\s*"analysisKey": "fa12fc67a9a50ba52524898103c9e55cffffbc0903134e00f2cfdefd20e59eab",?\s*$''',
+  '''^\s*"analysisKey": "fee863f5126fd8d4ba891dc3d7f6c655ffcca918415e01c4dfe29a8393ebe231",?\s*$''',
+  '''^\s*"childAnalysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"dist/api-client\.js": "bd8d36f7e35fba4c05780a1295b07a92f5b7246b76d8194091ca60c92ba7c6ab",?\s*$''',
+  '''^\s*"nodeKey": "07ed6ccf6bf6393d18684d1d4f774639d44c7d2d2895fd30491ccc50614ed4ea",?\s*$''',
+  '''^\s*"nodeKey": "11b39c93777e8f1f3983bdba7c72b22fe68cfea20c677e9de53e17cb7dbfb19f",?\s*$''',
+  '''^\s*"nodeKey": "18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",?\s*$''',
+  '''^\s*"nodeKey": "1d75a9d31af0696dc310aba9fdd6eb192f54d716c143ee00f6ecac37003c03b8",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "2e53bdcd0740867b597599e733c04a994f55fb17c89a61595183a001742e5705",?\s*$''',
+  '''^\s*"nodeKey": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"nodeKey": "54bf0ebbfb3e0e37f0176d95b0419f19c437e15cd2730ae68ab20e47dd553369",?\s*$''',
+  '''^\s*"nodeKey": "5c39123805ffb4e2f01ba096f17a5b18afb43c4f223afa4ba2d5a3f31cf74e09",?\s*$''',
+  '''^\s*"nodeKey": "5e2c614c23f02239bc03c6c04fcb681950f9e72bf8fdff6be79c79841cbb10c0",?\s*$''',
+  '''^\s*"nodeKey": "8d5eaa4f55ecbf84b66a0e3e953fa850842cb2ca07a7242b997c0373a81634d3",?\s*$''',
+  '''^\s*"nodeKey": "b80a37564fbb3c0753202a1f92d5da8ccfb906b244f2842bba2232cea9883abd",?\s*$''',
+  '''^\s*"nodeKey": "be176b0015c424b78e9f343f8bc3014a7a701cc2eb9000b6acbc04d67dbecb8f",?\s*$''',
+  '''^\s*"nodeKey": "d6e645b7d2b2da646d44130464143171935ffa47558b4e36c05df175de7197ba",?\s*$''',
+  '''^\s*"nodeKey": "fa7fe67124e94375d97e50896e0c32f44b03bb7ed5e9fb026341b55da724126b",?\s*$''',
+  '''^\s*"packageKey": "b28492657c10839a41bae10184e286eb1b9e98acc82cee3a97981fd4dd5b4a9f",?\s*$''',
+  '''^\s*"parentAnalysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"policyKey": "4baa36e54b68dd6a14914a8555f207441ae12721f6f9a28ac120c83baee28780",?\s*$''',
+  '''^\s*"sourceKey": "bf4e65b0435a4d3945f9e634a883bdf44fbcdfd0f259484975a8fc91e1285e39",?\s*$''',
+]
+
+# Exact 0.8.0 evidence digests; file hashes recomputed and synthetic identities matched to preserved receipts.
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/assessment-runtime-0\.8\.0-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"advisoryKey": "1eaff43b29c0b79e6191fd50efa574e867fcfd5ec5e99734eb4a7b8fb5fb379e",?\s*$''',
+  '''^\s*"analysisKey": "0f6bd75d0d4fc498c9740766d1f5a409fff868bce4419156e6d3b14c5e55ced6",?\s*$''',
+  '''^\s*"analysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"analysisKey": "4a385811ee725a25bef9ed8fde5b65382ab2a909972919f00f1276902a537dd4",?\s*$''',
+  '''^\s*"analysisKey": "4c795544be801d332df9d79fe37d426f9606d3467ce91f868c66b3afbb076183",?\s*$''',
+  '''^\s*"analysisKey": "66d6f0976505eb57d75cc6c740424f0e83ac07ff44de58ba27193181f2b0f678",?\s*$''',
+  '''^\s*"analysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"analysisKey": "bca29b2cfefe834d2429991e5422eccd0ff92a59c2dc83819732030ed091bdba",?\s*$''',
+  '''^\s*"analysisKey": "fa12fc67a9a50ba52524898103c9e55cffffbc0903134e00f2cfdefd20e59eab",?\s*$''',
+  '''^\s*"analysisKey": "fee863f5126fd8d4ba891dc3d7f6c655ffcca918415e01c4dfe29a8393ebe231",?\s*$''',
+  '''^\s*"childAnalysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"dist/api-client\.js": "bd8d36f7e35fba4c05780a1295b07a92f5b7246b76d8194091ca60c92ba7c6ab",?\s*$''',
+  '''^\s*"nodeKey": "07ed6ccf6bf6393d18684d1d4f774639d44c7d2d2895fd30491ccc50614ed4ea",?\s*$''',
+  '''^\s*"nodeKey": "11b39c93777e8f1f3983bdba7c72b22fe68cfea20c677e9de53e17cb7dbfb19f",?\s*$''',
+  '''^\s*"nodeKey": "18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",?\s*$''',
+  '''^\s*"nodeKey": "1d75a9d31af0696dc310aba9fdd6eb192f54d716c143ee00f6ecac37003c03b8",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "2e53bdcd0740867b597599e733c04a994f55fb17c89a61595183a001742e5705",?\s*$''',
+  '''^\s*"nodeKey": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"nodeKey": "54bf0ebbfb3e0e37f0176d95b0419f19c437e15cd2730ae68ab20e47dd553369",?\s*$''',
+  '''^\s*"nodeKey": "5c39123805ffb4e2f01ba096f17a5b18afb43c4f223afa4ba2d5a3f31cf74e09",?\s*$''',
+  '''^\s*"nodeKey": "5e2c614c23f02239bc03c6c04fcb681950f9e72bf8fdff6be79c79841cbb10c0",?\s*$''',
+  '''^\s*"nodeKey": "8d5eaa4f55ecbf84b66a0e3e953fa850842cb2ca07a7242b997c0373a81634d3",?\s*$''',
+  '''^\s*"nodeKey": "b80a37564fbb3c0753202a1f92d5da8ccfb906b244f2842bba2232cea9883abd",?\s*$''',
+  '''^\s*"nodeKey": "be176b0015c424b78e9f343f8bc3014a7a701cc2eb9000b6acbc04d67dbecb8f",?\s*$''',
+  '''^\s*"nodeKey": "d6e645b7d2b2da646d44130464143171935ffa47558b4e36c05df175de7197ba",?\s*$''',
+  '''^\s*"nodeKey": "fa7fe67124e94375d97e50896e0c32f44b03bb7ed5e9fb026341b55da724126b",?\s*$''',
+  '''^\s*"packageKey": "b28492657c10839a41bae10184e286eb1b9e98acc82cee3a97981fd4dd5b4a9f",?\s*$''',
+  '''^\s*"parentAnalysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"policyKey": "4baa36e54b68dd6a14914a8555f207441ae12721f6f9a28ac120c83baee28780",?\s*$''',
+  '''^\s*"sourceKey": "bf4e65b0435a4d3945f9e634a883bdf44fbcdfd0f259484975a8fc91e1285e39",?\s*$''',
+]
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/partial-causes-0\.8\.0-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"src/api-client\.ts": "758705f5e03b7d2d7fdf02f3887d0eb83be3cbc7de5cc2a73705d9bdf673c718",?\s*$''',
+]
+
+# Exact 0.9.0 and 0.10.0 evidence digests; file hashes recomputed and synthetic identities matched to preserved receipts.
+
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^worker/validation/assessment-runtime-0\.9\.0-results\.json$''',
+  '''^worker/validation/assessment-runtime-0\.10\.0-results\.json$''',
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*"advisoryKey": "1eaff43b29c0b79e6191fd50efa574e867fcfd5ec5e99734eb4a7b8fb5fb379e",?\s*$''',
+  '''^\s*"analysisKey": "0f6bd75d0d4fc498c9740766d1f5a409fff868bce4419156e6d3b14c5e55ced6",?\s*$''',
+  '''^\s*"analysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"analysisKey": "4a385811ee725a25bef9ed8fde5b65382ab2a909972919f00f1276902a537dd4",?\s*$''',
+  '''^\s*"analysisKey": "4c795544be801d332df9d79fe37d426f9606d3467ce91f868c66b3afbb076183",?\s*$''',
+  '''^\s*"analysisKey": "66d6f0976505eb57d75cc6c740424f0e83ac07ff44de58ba27193181f2b0f678",?\s*$''',
+  '''^\s*"analysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"analysisKey": "bca29b2cfefe834d2429991e5422eccd0ff92a59c2dc83819732030ed091bdba",?\s*$''',
+  '''^\s*"analysisKey": "fa12fc67a9a50ba52524898103c9e55cffffbc0903134e00f2cfdefd20e59eab",?\s*$''',
+  '''^\s*"analysisKey": "fee863f5126fd8d4ba891dc3d7f6c655ffcca918415e01c4dfe29a8393ebe231",?\s*$''',
+  '''^\s*"childAnalysisKey": "49898bd41cc00519380393939f70b5cb40e3dc1ad3634363c84fff4061681074",?\s*$''',
+  '''^\s*"dist/api-client\.js": "bd8d36f7e35fba4c05780a1295b07a92f5b7246b76d8194091ca60c92ba7c6ab",?\s*$''',
+  '''^\s*"nodeKey": "07ed6ccf6bf6393d18684d1d4f774639d44c7d2d2895fd30491ccc50614ed4ea",?\s*$''',
+  '''^\s*"nodeKey": "11b39c93777e8f1f3983bdba7c72b22fe68cfea20c677e9de53e17cb7dbfb19f",?\s*$''',
+  '''^\s*"nodeKey": "18885f27b5af9012df19e496460f9294d5ab76128824c6f993787004f6d9a7db",?\s*$''',
+  '''^\s*"nodeKey": "1d75a9d31af0696dc310aba9fdd6eb192f54d716c143ee00f6ecac37003c03b8",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "2e53bdcd0740867b597599e733c04a994f55fb17c89a61595183a001742e5705",?\s*$''',
+  '''^\s*"nodeKey": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"nodeKey": "54bf0ebbfb3e0e37f0176d95b0419f19c437e15cd2730ae68ab20e47dd553369",?\s*$''',
+  '''^\s*"nodeKey": "5c39123805ffb4e2f01ba096f17a5b18afb43c4f223afa4ba2d5a3f31cf74e09",?\s*$''',
+  '''^\s*"nodeKey": "5e2c614c23f02239bc03c6c04fcb681950f9e72bf8fdff6be79c79841cbb10c0",?\s*$''',
+  '''^\s*"nodeKey": "8d5eaa4f55ecbf84b66a0e3e953fa850842cb2ca07a7242b997c0373a81634d3",?\s*$''',
+  '''^\s*"nodeKey": "b80a37564fbb3c0753202a1f92d5da8ccfb906b244f2842bba2232cea9883abd",?\s*$''',
+  '''^\s*"nodeKey": "be176b0015c424b78e9f343f8bc3014a7a701cc2eb9000b6acbc04d67dbecb8f",?\s*$''',
+  '''^\s*"nodeKey": "d6e645b7d2b2da646d44130464143171935ffa47558b4e36c05df175de7197ba",?\s*$''',
+  '''^\s*"nodeKey": "fa7fe67124e94375d97e50896e0c32f44b03bb7ed5e9fb026341b55da724126b",?\s*$''',
+  '''^\s*"packageKey": "b28492657c10839a41bae10184e286eb1b9e98acc82cee3a97981fd4dd5b4a9f",?\s*$''',
+  '''^\s*"parentAnalysisKey": "bbb16ee93117456772a9eb0ba04baa8ce3f489e79546e5311d8d6a4a09b2f494",?\s*$''',
+  '''^\s*"policyKey": "4baa36e54b68dd6a14914a8555f207441ae12721f6f9a28ac120c83baee28780",?\s*$''',
+  '''^\s*"sourceKey": "bf4e65b0435a4d3945f9e634a883bdf44fbcdfd0f259484975a8fc91e1285e39",?\s*$''',
+]
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/legacy-0\.9\.0-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"inputKey": "bc36fa6bfae2844fe417601edf84796d15c7305c105cf2e99d6c887db45c243b",?\s*$''',
+  '''^\s*"nodeKey": "2e2c9540ec00acc8271a2db4e376c5d34b350edd4bbb340107fdb96a8bf3d53d",?\s*$''',
+  '''^\s*"nodeKey": "3dbc6f68c6ec53e5a9f0912c8fae7c420f426b9edf4e3cc097692f78b9ef1f31",?\s*$''',
+  '''^\s*"nodeKey": "603472f87138f5963cb7348e515c176267f3e6704f578e352cd43683dc92d653",?\s*$''',
+  '''^\s*"shapeKey": "143c5d9f4e200b6e36ebf16e7573698e68c79b1ab0bf5b9300ffa696f253e1d1",?\s*$''',
+  '''^\s*"shapeKey": "3e7512aeb47783e74cab099e7d180fff1da74a9cf2d920e3c405d7fffd189481",?\s*$''',
+  '''^\s*"shapeKey": "54f2af18e398f0a71b929ca0e21745975a8766aee0f9ff6b0e07a67051cf44a6",?\s*$''',
+  '''^\s*"shapeKey": "62c84498b6df54812fc931fdc97c23ec921dca3a3b1a8558711df3006ca511e2",?\s*$''',
+  '''^\s*"shapeKey": "fa64e59a878ad38732304f8406cb7c0b892b750b2f28399c402f7f8eaf40de36",?\s*$''',
+]
+
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/service-scope-0\.9\.0-results\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"src/api-client\.ts": "758705f5e03b7d2d7fdf02f3887d0eb83be3cbc7de5cc2a73705d9bdf673c718",?\s*$''',
+]
+
+# Exact synthetic SHA-256 identifiers generated by backend/src/test/resources/analysis/comparison/generate-fixtures.mjs (#63).
+# Values from earlier fixture generations stay listed because CI scans the full commit history.
+# No credential values or general hash patterns are exempted.
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^backend/src/test/resources/analysis/comparison/(engine-changed|persisting|secret-removed|unsupported-node)\.json$''',
+]
+regexTarget = "line"
+regexes = [
+  '''^\s*"analysisKey": "2adf851ad57a8e6e8602a5f1fffe06f70bdf93275a052e52ee5f19cabfc68384",?\s*$''',
+  '''^\s*"analysisKey": "3b4a6f60db62aac4bbe54193d630e2eafb35f941814edb4290c3b4560782abda",?\s*$''',
+  '''^\s*"analysisKey": "43958e4f4a2a9ff2ebf7d60498ea5cf104410eae7e96829c38b2d2d049f0efb0",?\s*$''',
+  '''^\s*"analysisKey": "72b457d61c5fb3aa72e882af5f56c8ae3b1e9c61531b822ad1782b3089c5c11f",?\s*$''',
+  '''^\s*"analysisKey": "800863f37cc718585e1fcbc0621a11c3352e30c9bef8f026a447b786303120e1",?\s*$''',
+  '''^\s*"analysisKey": "8023fb91bbdca9f18017ccd8cf056be9f8fba5cdc7dfed2b222ebb8b130a645a",?\s*$''',
+  '''^\s*"analysisKey": "b8345ff8a1d92021edcd9e1d35cc106caa6388afd78075ec2f3660e1417c1cb0",?\s*$''',
+  '''^\s*"analysisKey": "f1869ca516aade5a85790caa211fb290209eacc9a29c60230a565cc2aa11368a",?\s*$''',
+  '''^\s*"filePairKey": "c029e61844f1db9c15420e477f8a813e6b6096a37b5f127365570645f16233ed",?\s*$''',
+  '''^\s*"key": "c029e61844f1db9c15420e477f8a813e6b6096a37b5f127365570645f16233ed",?\s*$''',
+  '''^\s*"nodeKey": "56d6f32151ad8474f40d7b939c2161ee2bbf10023f4af1dbb3e13260ebdc6342",?\s*$''',
+  '''^\s*"nodeKey": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",?\s*$''',
+  '''^\s*"nodeKey": "fa7fe67124e94375d97e50896e0c32f44b03bb7ed5e9fb026341b55da724126b",?\s*$''',
+]
+
+# Compact single-line synthetic assessment fixtures (#63): match only the exact field+digest substring
+# (regexTarget = "match") so the rest of the single line stays covered by secret detection.
+[[rules.allowlists]]
+condition = "AND"
+paths = [
+  '''^backend/src/test/resources/analysis/comparison/(engine-changed|persisting|secret-removed|unsupported-node)\.(base|target)-assessment\.json$''',
+]
+regexTarget = "match"
+regexes = [
+  '''^analysisKey":"2adf851ad57a8e6e8602a5f1fffe06f70bdf93275a052e52ee5f19cabfc68384"$''',
+  '''^analysisKey":"3b4a6f60db62aac4bbe54193d630e2eafb35f941814edb4290c3b4560782abda"$''',
+  '''^analysisKey":"43958e4f4a2a9ff2ebf7d60498ea5cf104410eae7e96829c38b2d2d049f0efb0"$''',
+  '''^analysisKey":"72b457d61c5fb3aa72e882af5f56c8ae3b1e9c61531b822ad1782b3089c5c11f"$''',
+  '''^analysisKey":"800863f37cc718585e1fcbc0621a11c3352e30c9bef8f026a447b786303120e1"$''',
+  '''^analysisKey":"8023fb91bbdca9f18017ccd8cf056be9f8fba5cdc7dfed2b222ebb8b130a645a"$''',
+  '''^analysisKey":"b8345ff8a1d92021edcd9e1d35cc106caa6388afd78075ec2f3660e1417c1cb0"$''',
+  '''^analysisKey":"f1869ca516aade5a85790caa211fb290209eacc9a29c60230a565cc2aa11368a"$''',
+  '''^nodeKey":"56d6f32151ad8474f40d7b939c2161ee2bbf10023f4af1dbb3e13260ebdc6342"$''',
+  '''^nodeKey":"e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644"$''',
+  '''^nodeKey":"fa7fe67124e94375d97e50896e0c32f44b03bb7ed5e9fb026341b55da724126b"$''',
+]
+
+# Synthetic SHA-256("1"|"2"|"3") example digests in docs/SCAN_API_CONTRACT.md §9.10.3.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^docs/SCAN_API_CONTRACT\.md$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"analysisKey": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",?\s*$''',
+  '''^\s*"analysisKey": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",?\s*$''',
+  '''^\s*"filePairKey": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",?\s*$''',
+  '''^\s*"key": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",?\s*$''',
+]
+
+# Exact identifiers reproduced from the synthetic Lambda workflow by
+# planSubworkflows() / createContext(); see lambda-provenance.md.
+# Match the field and digest only, keeping every other value on this compact
+# single-line fixture covered. This also covers its preserved commit history.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^backend/src/test/resources/analysis/lambda-inspection\.json$''']
+regexTarget = "match"
+regexes = [
+  '''^analysisKey":"66ecf304b9324a84335b3708a30e6c3c5bedbfae1b50d45af5b2bdacef3ae128"$''',
+  '''^nodeKey":"ddc974a6e80aaee5c42bde32a0295019cedf889a877960d96cd26ce6e3160c46"$''',
+]
+
+# Frozen historical unit fixture: SHA256(root:<workflow hash>) and
+# SHA256(Input|Code), reproduced from the authored definition. No values from
+# actual user workflows or generic hash patterns are exempted.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/test/fixtures/service-report-0\.10\.0\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"analysisKey": "e8add51c3e6a70acec10509248ea0285821ed27dbc93fc47cc3a5785ddc1de9e",?\s*$''',
+  '''^\s*"nodeKey": "340f463033e0fd5ddeabb922df4d4f1b5747494d0f5ed9894f13b6e13ca831f5",?\s*$''',
+  '''^\s*"nodeKey": "36ecb4f8669133ce744c21982ba4abe2ecd7086e1dc2226ccd6f266f3a5005f8",?\s*$''',
+]
+
+# Original 0.11.2 synthetic inspection, generated from e777979; see
+# worker/docs/pr88-review-20261205.md. Only these exact identifier lines in
+# this exact fixture are exempted; other keys and values remain covered.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/test/fixtures/inspection-0\.11\.2\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"analysisKey": "eb9f96daa0fa352295567efc7429270aaaec152c3c83dec86ffff88ed6164029",?\s*$''',
+  '''^\s*"nodeKey": "0e570ca6fabe24f94e52c1833f3ffd25567022beb826fa16891f3322051bc221",?\s*$''',
+  '''^\s*"nodeKey": "a7056a455639d1c7deec82ee787db24a0c1878e2792b4597709f0facf7cc7b35",?\s*$''',
+  '''^\s*"nodeKey": "f6f4688ff23d50c67053963c251fa0ce64a925cf283537cf066b1f362cb9b778",?\s*$''',
+]
+
+# Replayed synthetic 0.12.1 presentations from 7fd7b09 / 572b07d. These four
+# exact identity digests are pinned by inspection-replay-profiles.test.mjs.
+# See worker/docs/saved-replay-0.12.2.md; no credential field is exempted.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/test/fixtures/inspection-0\.12\.1-profiles\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"analysisKey": "b46fa5c17b8337dba36f8c60cc3838221fa24d193f62822b8a5c8330644f41e8",?\s*$''',
+  '''^\s*"nodeKey": "8c31e6e7223097e2e4847773c47a4efab6aaf79deeecc92a7759891c74976dde",?\s*$''',
+  '''^\s*"nodeKey": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",?\s*$''',
+  '''^\s*"nodeKey": "ffa98e02f7ce33fc935f02b3b668f6ad57661814dade5f41453fbee2b70cdd95",?\s*$''',
+]
+
+# Exact SHA-256 source hashes independently checked against the two files in
+# the sanitized evaluation receipt. Other paths, keys and values stay covered.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''^worker/validation/replay-holdout-0\.12\.2\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*"worker/src/runtime/api-client\.ts": "8246a2e6604fe84cdb764f6e9bab5f314f5e1a3900340c750ebd68a5bb2bf80a",?\s*$''',
+  '''^\s*"worker/src/workflow/credential-placeholder\.ts": "507c402d10570a918c32d1961051edf3b16ec65b5b2be3f68fda23d829e54fef",?\s*$''',
+]

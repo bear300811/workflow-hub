@@ -1,0 +1,381 @@
+/*
+ * Design tokens and the page frame: a white page, near-black text and a
+ * single black accent, following the Mobbin look. Latin text uses Inter and
+ * Korean falls through to Pretendard. Text colours keep at least 4.5:1
+ * contrast, also on the grey surfaces (body text 17:1, muted text 4.6:1 or more).
+ * Component styles live next to their components (shared/ui, features/*).
+ */
+:root {
+  font-family:
+    'Inter Variable',
+    Inter,
+    'Pretendard Variable',
+    Pretendard,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    'Malgun Gothic',
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  line-height: 1.65;
+  color-scheme: light;
+
+  /* Surfaces, from the page down to raised parts */
+  --bg: #fff;
+  --surface: #fff;
+  --surface-2: #f2f2f2;
+  --surface-3: #e8e8e8;
+
+  /* Text */
+  --ink: #141414;
+  --ink-2: #424242;
+  --muted: #666666;
+
+  /* Lines */
+  --line: rgba(20, 20, 20, 0.1);
+  --line-strong: rgba(20, 20, 20, 0.22);
+
+  /* Accent: a filled black carries white text; soft tones mark selection */
+  --accent: #141414;
+  --accent-hover: #2e2e2e;
+  --accent-text: #141414;
+  --accent-soft: rgba(64, 64, 64, 0.08);
+  --accent-line: rgba(20, 20, 20, 0.3);
+
+  --danger: #c62828;
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  --shadow: 0 1px 2px rgba(20, 20, 20, 0.04), 0 8px 24px rgba(20, 20, 20, 0.05);
+
+  --page-width: 1160px;
+
+  accent-color: var(--accent);
+  color: var(--ink);
+  background: var(--bg);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* Korean wraps between words, never inside one; long file names still break. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  background: var(--bg);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 652;
+  margin: 0 0 8px;
+}
+p {
+  margin: 0 0 12px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+[role='alert'] {
+  color: var(--danger);
+}
+.stack {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+/* ---------- Page frame: top bar, content, footer ---------- */
+.site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.site-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px) clamp(48px, 7vw, 88px);
+}
+
+/* Top bar and footer: black on every screen, lime for hovered or current. */
+.topbar,
+.footer {
+  --highlight: #c8ff5a;
+  background: var(--ink);
+  color: #fff;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.topbar :focus-visible,
+.footer :focus-visible {
+  outline-color: var(--highlight);
+}
+/* The page's dark red is unreadable on black. */
+.topbar [role='alert'] {
+  color: #ff8a80;
+}
+.topbar .muted,
+.footer .muted {
+  color: rgba(255, 255, 255, 0.65);
+}
+.topbar .brand,
+.footer .brand {
+  transition: color 0.2s ease;
+}
+.topbar .brand:hover,
+.footer .brand:hover {
+  color: var(--highlight);
+}
+.topbar .brand-mark,
+.footer .brand-mark {
+  background: var(--highlight);
+  color: var(--ink);
+  transition: transform 0.2s ease;
+}
+.topbar .brand:hover .brand-mark,
+.footer .brand:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.1);
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 12px clamp(16px, 4vw, 32px);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+}
+.nav {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  position: relative;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+/* Underline that grows from the left on hover and stays on the current item. */
+.nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 14px 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--highlight);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav a:hover,
+.nav a.active {
+  color: var(--highlight);
+}
+.nav a:hover::after,
+.nav a.active::after {
+  transform: scaleX(1);
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.profile-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.profile-email {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+/* Login and logout: outlined, filled with lime on hover. */
+.topbar .profile .btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.topbar .profile .btn:hover:not(:disabled) {
+  background: var(--highlight);
+  border-color: var(--highlight);
+  color: var(--ink);
+}
+.auth-note {
+  margin: 0;
+  padding: 0 8px;
+}
+
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 48px;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 40px clamp(16px, 4vw, 32px);
+}
+.footer-about {
+  display: grid;
+  gap: 8px;
+  max-width: 30em;
+}
+.footer-about p {
+  margin: 0;
+}
+.footer-nav {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.footer-nav a {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer-nav a:hover {
+  color: var(--highlight);
+  text-decoration: underline;
+}
+.footer-note {
+  flex-basis: 100%;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Centered message card (login required, not found) ---------- */
+.notice {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 520px;
+  margin: 48px auto;
+  text-align: left;
+}
+.notice-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.notice h1 {
+  font-size: 1.5rem;
+}
+.notice p {
+  margin: 0;
+}
+.notice .btn {
+  margin-top: 12px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 700px) {
+  .profile-email {
+    display: none;
+  }
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .brand {
+    flex: 1;
+  }
+}
+@media (max-width: 400px) {
+  .brand-name {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav a,
+  .nav a::after,
+  .topbar .brand,
+  .topbar .brand-mark,
+  .footer .brand,
+  .footer .brand-mark,
+  .footer-nav a {
+    transition: none;
+  }
+  .topbar .brand:hover .brand-mark,
+  .footer .brand:hover .brand-mark {
+    transform: none;
+  }
+}

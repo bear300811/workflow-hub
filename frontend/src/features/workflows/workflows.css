@@ -1,0 +1,1012 @@
+/* Workflow screens: list, detail, upload. Tokens in app/styles.css. */
+
+/* ---------- List ---------- */
+.row-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.row-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 22px 16px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.18s ease;
+}
+.row-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-line);
+}
+.row-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.row-main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.row-main strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row-card.is-deleted {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+  box-shadow: none;
+}
+.row-card.is-deleted:hover {
+  transform: none;
+}
+.row-card.is-deleted .row-icon {
+  background: var(--surface-3);
+  color: var(--muted);
+}
+.row-arrow {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+/* ---------- Detail ---------- */
+.back-link {
+  margin: 0 0 12px -8px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.latest-card {
+  display: grid;
+  gap: 4px;
+}
+.latest-label {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+.latest-version {
+  margin: 0;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.latest-card .muted {
+  margin: 0;
+}
+
+.version-card {
+  /* Size containment lets the card switch layout by its own width. */
+  container: version-card / inline-size;
+}
+.version-table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+.version-table th,
+.version-table td {
+  padding: 10px 6px;
+  text-align: left;
+  vertical-align: middle;
+}
+.version-table thead th {
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  /* Break between words only: "다운로드 / 허용", not "다운로 / 드 허용". */
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+.version-table tbody {
+  border-bottom: 1px solid var(--line);
+}
+.version-table .version-label {
+  font-weight: 700;
+  /* A version name stays whole ("v3", never "v" / "3"); the tag may wrap below it. */
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.version-table .version-label .tag {
+  margin-left: 8px;
+}
+.version-nowrap {
+  white-space: nowrap;
+}
+/* The table scrolls sideways instead of being cut off if a row ever needs more room. */
+.version-table-wrap {
+  overflow-x: auto;
+}
+/* The actions sit on their own line under the version they belong to. */
+.version-table .version-action-row td {
+  padding-top: 0;
+  padding-bottom: 14px;
+}
+.version-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+.version-actions .btn {
+  white-space: nowrap;
+}
+/* Always as wide as its button: the panel hangs out to the left, so opening it
+   never pushes the button onto another line. */
+.more-menu {
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: end;
+  width: 52px;
+  margin-left: auto;
+}
+.more-menu summary {
+  justify-self: stretch;
+  padding: 5px 0;
+  text-align: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-weight: 800;
+  list-style: none;
+  cursor: pointer;
+}
+.more-menu summary::-webkit-details-marker {
+  display: none;
+}
+.more-menu summary:hover,
+.more-menu[open] summary {
+  background: var(--surface-3);
+}
+.more-menu-panel {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  width: max-content;
+  max-width: 260px;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.version-detail td {
+  padding-top: 0;
+}
+.version-note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.hash-full {
+  max-width: 26ch;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.hash-unknown {
+  font-size: 0.82rem;
+}
+/* Deleted items stay visible only to be restored; they read as set aside. */
+.version-table tbody.is-deleted,
+.version-table tbody.is-deleted .version-label {
+  color: var(--muted);
+}
+/* Narrow screen or narrow card: every version becomes a card and the header
+   names move into the rows. The card is only about half the page on a wide
+   screen, so its own width counts too. */
+@media (max-width: 720px) {
+  .version-table,
+  .version-table tbody,
+  .version-table tr,
+  .version-table th,
+  .version-table td {
+    display: block;
+  }
+  .version-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .version-table tbody {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+  }
+  .version-table tbody.is-deleted {
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+  }
+  .version-table td[data-label] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+  }
+  .version-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .version-table th,
+  .version-table td {
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .version-nowrap {
+    white-space: normal;
+  }
+  .version-detail td {
+    padding-bottom: 8px;
+  }
+}
+/* Keep this block identical to the @media block above: CSS cannot join a media
+   and a container query into one rule. */
+@container version-card (max-width: 600px) {
+  .version-table,
+  .version-table tbody,
+  .version-table tr,
+  .version-table th,
+  .version-table td {
+    display: block;
+  }
+  .version-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .version-table tbody {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+  }
+  .version-table tbody.is-deleted {
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+  }
+  .version-table td[data-label] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+  }
+  .version-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .version-table th,
+  .version-table td {
+    padding-right: 0;
+    padding-left: 0;
+  }
+  .version-nowrap {
+    white-space: normal;
+  }
+  .version-detail td {
+    padding-bottom: 8px;
+  }
+}
+/* The column header (table) or the row label (card) names the switch, so its own
+   text is hidden. Each switch keeps an aria-label that includes the version. */
+.version-table .switch-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.latest-card .latest-tag {
+  justify-self: start;
+  margin-top: 6px;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+/* ---------- Delete confirmation and toggles ---------- */
+.card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.card .card-heading h2 {
+  margin: 0;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.list-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+.confirm-box {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+}
+.confirm-box p {
+  margin: 0;
+}
+.confirm-warning {
+  color: var(--danger);
+  font-weight: 600;
+}
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.page-confirm {
+  margin: 0 0 16px;
+}
+
+/* ---------- Upload ---------- */
+.upload-form {
+  display: grid;
+  gap: 20px;
+  max-width: 600px;
+}
+.upload-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+/* ---------- New version panel ---------- */
+.register-form {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0;
+}
+.register-alert {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+}
+.register-alert p {
+  margin: 0;
+}
+.register-result {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+.register-result h3,
+.register-result p {
+  margin: 0;
+}
+.change-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+}
+.change-stats li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.change-stats strong {
+  font-size: 1.4rem;
+  letter-spacing: -0.03em;
+}
+.change-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow: auto;
+}
+.change-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.change-list li > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.change-list p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.change-kind {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.flash {
+  margin: 0 0 16px;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-card {
+    transition: none;
+  }
+  .row-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- File identity (hash and size) ---------- */
+.file-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 0.82rem;
+  min-width: 0;
+}
+.file-identity code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.file-identity-copy {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.file-identity-copy:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.latest-card .file-identity {
+  margin-top: 6px;
+}
+.file-identity-full {
+  user-select: all;
+}
+/* Read by screen readers only; the button label shows the same state. */
+.file-identity-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Publish form (under a version row) ---------- */
+.publish-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+.publish-fields {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.publish-fields p {
+  margin: 0;
+}
+.publish-checks {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  min-width: 0;
+}
+.publish-checks legend {
+  padding: 0 6px;
+  font-weight: 600;
+}
+.publish-checks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+}
+.publish-panel select,
+.publish-panel textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 12px 14px;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.publish-panel select:focus,
+.publish-panel textarea:focus {
+  border-color: var(--accent-text);
+  background: var(--surface-3);
+}
+.publish-panel textarea {
+  resize: vertical;
+}
+.publish-panel [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+.field-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* ---------- Public workflows ---------- */
+.workflow-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 16px;
+}
+.workflow-tabs a {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.workflow-tabs a.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.list-toolbar select {
+  margin-left: 8px;
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.version-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.version-switch a {
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+.version-switch a[aria-current='page'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.public-facts {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+}
+.public-facts div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+}
+.public-facts dt {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.public-facts dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.public-note {
+  display: block;
+  margin-top: 4px;
+  white-space: pre-wrap;
+}
+.public-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.public-counts div {
+  min-width: 96px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.public-counts dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.public-counts dd {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.public-caution {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--r-md);
+  color: var(--danger);
+  font-weight: 600;
+}
+.public-notice {
+  margin: 12px 0 0;
+}
+
+/* ---------- Application guide ---------- */
+.guide-panel {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  justify-items: stretch;
+}
+.guide-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+.guide-empty,
+.guide-consent,
+.guide-viewer,
+.guide-editor {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.guide-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.guide-copy-row label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+}
+.guide-copy-row select {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+}
+.guide-consent-list {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.guide-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+}
+.guide-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.guide-editor-tabs {
+  display: flex;
+  gap: 6px;
+}
+.guide-editor textarea {
+  width: 100%;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  resize: vertical;
+}
+.guide-editor textarea:focus {
+  border-color: var(--accent-text);
+  background: var(--surface);
+}
+.guide-preview-box {
+  width: 100%;
+  min-width: 0;
+  min-height: 140px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.guide-card {
+  display: grid;
+  gap: 12px;
+}
+.guide-disclosure {
+  min-width: 0;
+}
+.guide-disclosure-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  list-style: none;
+}
+.guide-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+.guide-disclosure-summary:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.guide-disclosure-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+.guide-disclosure[open] > .guide-disclosure-summary .guide-disclosure-chevron {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-disclosure-chevron {
+    transition: none;
+  }
+}
+.guide-disclosure-body {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  min-width: 0;
+}
+.guide-markdown {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.guide-markdown h3,
+.guide-markdown h4,
+.guide-markdown h5,
+.guide-markdown h6 {
+  margin: 6px 0 0;
+}
+.guide-markdown p,
+.guide-markdown ul,
+.guide-markdown ol,
+.guide-markdown blockquote {
+  margin: 0;
+  min-width: 0;
+}
+.guide-markdown ul,
+.guide-markdown ol {
+  padding-left: 20px;
+  display: grid;
+  gap: 4px;
+}
+.guide-markdown blockquote {
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent-line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+.guide-markdown code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.88em;
+}
+.guide-code {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  overflow-x: auto;
+}
+.guide-code code {
+  padding: 0;
+  background: transparent;
+}
+.guide-panel .guide-markdown blockquote,
+.guide-panel .guide-markdown code,
+.guide-panel .guide-code {
+  background: var(--surface);
+}
+
+/* ---------- Public detail: download beside the title, details folded ---------- */
+/* A message under the button must not push the title down. */
+.page-header:has(.public-download) {
+  align-items: flex-start;
+}
+.public-download {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  max-width: 340px;
+}
+.public-download > .btn {
+  padding: 17px 34px;
+  font-size: 1.05rem;
+}
+.page-header .public-download p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.tech-details {
+  padding: 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.tech-details summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.tech-details .public-facts {
+  margin-top: 18px;
+}
+
+/* ---------- List screens: rows rise one after another ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .row-list-enter > li {
+    animation: row-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* From the seventh row on they come together, so a long list never waits. */
+  .row-list-enter > li:nth-child(n + 7) {
+    animation-delay: 420ms;
+  }
+  .row-list-enter > li:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .row-list-enter > li:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .row-list-enter > li:nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .row-list-enter > li:nth-child(5) {
+    animation-delay: 280ms;
+  }
+  .row-list-enter > li:nth-child(6) {
+    animation-delay: 350ms;
+  }
+}
+@keyframes row-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The file field has a wide natural size; without this it stretches the whole
+   column past a phone screen. */
+.register-form,
+.register-form .field {
+  grid-template-columns: minmax(0, 1fr);
+}
+.detail-grid .stack,
+.detail-grid .stack > *,
+.register-form,
+.register-form .field,
+.register-form input[type='file'] {
+  min-width: 0;
+}
+.register-form input[type='file'] {
+  width: 100%;
+}
